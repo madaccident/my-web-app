@@ -1,0 +1,122 @@
+/* Minimal, light-blue → light-purple gradient aesthetic */
+:root{
+  --bg1:#bfe9ff;
+  --bg2:#e7dbff;
+  --accent:#4ea3e2;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --glass: rgba(255,255,255,0.7);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(180deg,var(--bg1),var(--bg2));
+  color:#20303b;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Центрируем заголовок в шапке и добавляем градиент к тексту */
+.topbar {
+  justify-content: center; /* выравнивание всего содержимого по центру */
+  text-align: center;
+  padding: 24px 0;
+  background: linear-gradient(to right, var(--bg1), var(--bg2));
+  border: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.brand {
+  flex-direction: column; /* ставим логотип над текстом */
+  gap: 10px;
+}
+
+.brand svg {
+  width: 64px;
+  height: 64px;
+  box-shadow: none;
+}
+
+.title {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(to right, #a02e6d, #3b2383);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+}
+
+/* Убираем старую навигацию, если она не нужна */
+.mainnav {
+  display: none;
+}
+
+
+.mainnav{display:flex;gap:10px}
+.tab-btn{
+  padding:8px 14px;border-radius:12px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-weight:600;
+}
+.tab-btn.active{background:var(--card);box-shadow:0 6px 18px rgba(30,40,60,0.06);color:var(--accent)}
+
+.container{max-width:1100px;margin:28px auto;padding:0 18px}
+
+/* BOOKS */
+.book-form{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.book-form input{padding:10px;border-radius:10px;border:1px solid rgba(34,45,60,0.08);background:var(--card);min-width:160px}
+.btn{padding:10px 14px;border-radius:10px;border:none;background:transparent;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#7e57c2);color:white;box-shadow:0 6px 18px rgba(30,40,60,0.08)}
+
+.books-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.books-row::-webkit-scrollbar{height:10px}
+.books-row::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.12);border-radius:10px}
+
+.book-card{
+  min-width:360px;flex:0 0 360px;background:var(--card);border-radius:12px;padding:14px;
+  box-shadow:0 10px 30px rgba(30,40,60,0.06);display:flex;gap:12px;align-items:center;
+}
+.book-cover{
+  width:84px;height:120px;background:linear-gradient(180deg,#eef7ff,#f3ecff);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;font-size:12px;overflow:hidden;
+}
+.book-cover img{width:100%;height:100%;object-fit:cover}
+.book-info{flex:1}
+.book-info h3{margin:0;font-size:16px}
+.book-info p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.card-actions{display:flex;gap:6px;align-items:center}
+.icon-btn{background:transparent;border:none;color:var(--accent);cursor:pointer;font-weight:700;padding:6px;border-radius:8px}
+
+/* F1 */
+.f1-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.subtabs{display:flex;gap:8px}
+.subbtn{padding:8px 12px;border-radius:10px;border:none;background:transparent;cursor:pointer;color:var(--muted);font-weight:600}
+.subbtn.active{background:var(--card);color:var(--accent);box-shadow:0 6px 18px rgba(30,40,60,0.06)}
+
+.gp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.gp-card{position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,255,255,0.9));box-shadow:0 10px 30px rgba(30,40,60,0.06)}
+.gp-banner{height:160px;background-size:cover;background-position:center}
+.gp-body{padding:12px;display:flex;flex-direction:column;gap:8px}
+.gp-body h3{margin:0;font-size:16px}
+.session-list{display:flex;flex-direction:column;gap:6px}
+.session{
+  display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:rgba(255,255,255,0.8);border:1px solid rgba(34,45,60,0.04)
+}
+.session .title{font-weight:600;font-size:13px}
+.session .meta{font-size:13px;color:var(--muted)}
+.countdown-small{font-weight:700;color:#2b6fa6;font-variant-numeric:tabular-nums}
+
+/* drivers table */
+.table-card{padding:8px}
+#driversTable{width:100%;border-collapse:collapse}
+#driversTable th,#driversTable td{padding:10px;border-bottom:1px solid rgba(34,45,60,0.06);text-align:left}
+.driver-cell{display:flex;align-items:center;gap:10px}
+.driver-avatar{width:42px;height:42px;border-radius:50%;background:#eef7ff;display:inline-block;overflow:hidden}
+.driver-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+/* footer */
+.footer{padding:18px;text-align:center;color:var(--muted);opacity:0.9}
+@media (max-width:680px){
+  .book-card{min-width:300px;flex:0 0 300px}
+  .gp-banner{height:120px}
+}

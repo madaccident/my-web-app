@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Race & Read </title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <!-- minimal SVG logo -->
+      <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden>
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#6fc3ff"/><stop offset="1" stop-color="#c9b7ff"/></linearGradient></defs>
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="url(#g)"/>
+        <path d="M6 16 L9 8 L12 16 L15 8 L18 16" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="title">Race & Read</div>
+    </div>
+    
+  </header>
+
+  <main class="container">
+    <!-- BOOKS TAB -->
+    <section id="books" class="tab active">
+      <div class="books-top">
+        <form id="bookForm" class="book-form">
+          <input id="bookTitle" placeholder="Название" required>
+          <input id="bookAuthor" placeholder="Автор">
+          <input id="bookDate" type="date" title="Дата прочтения (необязательно)">
+          <input id="bookCover" placeholder="Ссылка на обложку (URL)">
+          <button type="submit" class="btn primary">Добавить</button>
+        </form>
+      </div>
+
+      <div class="books-row" id="booksRow" aria-live="polite">
+        <!-- horizontal list -->
+      </div>
+    </section>
+
+    <!-- F1 TAB -->
+    <section id="f1" class="tab">
+      <div class="f1-header">
+    
+      </div>
+
+      <div id="schedule" class="sub active">
+        <div id="gpList" class="gp-list"></div>
+      </div>
+
+      <div id="standings" class="sub">
+        <div class="card table-card">
+          <table id="driversTable">
+            <thead><tr><th>#</th><th>Пилот</th><th>Страна</th><th>Очки</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+ 
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<!-- КНОПКА -->
+<button id="openModalBtn" class="contact-btn">Связаться с нами</button>
+
+<!-- ВСПЛЫВАЮЩЕЕ ОКНО -->
+<div id="contactModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Форма обратной связи</h2>
+    <form id="contactForm">
+      <label for="name">Имя:</label>
+      <input type="text" id="name" name="name" placeholder="Введите ваше имя" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="Введите ваш email" required>
+
+      <label for="message">Сообщение:</label>
+      <textarea id="message" name="message" placeholder="Введите сообщение" rows="4" required></textarea>
+
+      <button type="submit" class="send-btn">Отправить</button>
+    </form>
+    <p id="formStatus" style="margin-top:10px;"></p>
+  </div>
+</div>
+
+<style>
+/* Кнопка */
+.contact-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+.contact-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Задний фон модального окна */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Содержимое окна */
+.modal-content {
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  animation: fadeIn 0.3s ease;
+}
+
+/* Кнопка закрытия */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+}
+.close:hover {
+  color: #007bff;
+}
+
+/* Поля формы */
+.modal-content input, .modal-content textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.send-btn {
+  width: 100%;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.send-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Анимация появления */
+@keyframes fadeIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+</style>
+
+<script>
+// Получаем элементы
+const modal = document.getElementById('contactModal');
+const openBtn = document.getElementById('openModalBtn');
+const closeBtn = document.querySelector('.close');
+const form = document.getElementById('contactForm');
+const statusMsg = document.getElementById('formStatus');
+
+// Открыть окно
+openBtn.addEventListener('click', () => {
+  modal.style.display = 'flex';
+});
+
+// Закрыть по крестику
+closeBtn.addEventListener('click', () => {
+  modal.style.display = 'none';
+});
+
+// Закрыть по клику вне окна
+window.addEventListener('click', e => {
+  if (e.target === modal) modal.style.display = 'none';
+});
+
+// Обработка отправки формы
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = form.name.value.trim();
+  const email = form.email.value.trim();
+  const message = form.message.value.trim();
+
+  if (!name || !email || !message) {
+    statusMsg.style.color = 'red';
+    statusMsg.textContent = 'Заполните все поля!';
+    return;
+  }
+
+  statusMsg.style.color = 'green';
+  statusMsg.textContent = 'Спасибо! Ваше сообщение отправлено.';
+  form.reset();
+
+  // Через 2 секунды закрываем окно
+  setTimeout(() => {
+    modal.style.display = 'none';
+    statusMsg.textContent = '';
+  }, 2000);
+});
+</script>
+
+</body>
+</html>
